@@ -1,0 +1,60 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="hero" style="margin: -2rem -2rem 2rem -2rem;">
+   <img class="hero-slide active" src="{% static 'store/images/banner-1.jpg' %}" style="object-position: center 10%;">
+<img class="hero-slide" src="{% static 'store/images/banner-2.jpg' %}" style="object-position: center 10%;">
+<img class="hero-slide" src="{% static 'store/images/banner-3.jpg' %}" style="object-position: center;">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+        <h2>Welcome to Game Corner</h2>
+        <p>New and used games, great prices, every platform</p>
+    </div>
+</div>
+
+<script src="{% static 'store/carousel.js' %}" defer></script>
+
+<h1>{% if platform %}{{ platform }} games{% elif query %}Results for "{{ query }}"{% else %}All games{% endif %}</h1>
+<p class="subtitle">{{ total }} game{{ total|pluralize }} found
+    {% if query or platform or condition %}· <a href="{% url 'store:index' %}">Clear filters</a>{% endif %}</p>
+<p class="subtitle">
+    Condition:
+    <a href="?{{ base_params }}">All</a> ·
+    <a href="?{% if base_params %}{{ base_params }}&amp;{% endif %}condition=new">New</a> ·
+    <a href="?{% if base_params %}{{ base_params }}&amp;{% endif %}condition=used">Used</a>
+</p>
+{% if games %}
+    <div class="game-grid">
+    {% for game in games %}
+        <div class="game-card">
+            <span class="condition-badge condition-{{ game.condition }}">{{ game.condition }}</span>
+            {% if game.image %}
+                <img src="{{ game.image.url }}" class="game-image" alt="{{ game.title }}">
+            {% else %}
+                <div class="game-image">No image</div>
+            {% endif %}
+            <div class="card-body">
+                <a href="{% url 'store:detail' game.id %}">{{ game.title }}</a>
+                <p>{{ game.platform }}</p>
+                <p class="price">€{{ game.price }}</p>
+                <p class="stock">Stock: {{ game.quantity }}</p>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+    {% if page_obj.has_other_pages %}
+    <nav class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?{% if page_params %}{{ page_params }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">&laquo; Previous</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?{% if page_params %}{{ page_params }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next &raquo;</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+{% else %}
+    <p>No games available.</p>
+{% endif %}
+{% endblock %}

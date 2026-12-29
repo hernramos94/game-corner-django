@@ -1,0 +1,5 @@
+Django>=6.1.4,<6.2
+Pillow>=13.0
+django-axes>=9.1
+django-csp>=4.0
+sqlparse>=0.6.1

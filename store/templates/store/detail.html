@@ -1,0 +1,66 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<section class="game-hero">
+    {% if game.image %}
+        <div class="game-hero-bg" style="background-image: url('{{ game.image.url }}');"></div>
+    {% endif %}
+
+    <a class="back-link" href="{% url 'store:index' %}">← Back to store</a>
+
+    <div class="game-detail">
+        <div class="game-detail-image">
+            {% if game.image %}
+                <img src="{{ game.image.url }}" alt="{{ game.title }}">
+            {% else %}
+                <div class="game-detail-placeholder">No image</div>
+            {% endif %}
+        </div>
+
+        <div class="game-detail-info">
+            <h1>{{ game.title }}</h1>
+
+            <div class="game-pills">
+                <span class="pill">{{ game.platform }}</span>
+                {% if game.quantity > 0 %}
+                    <span class="pill pill-ok">✓ In stock</span>
+                {% else %}
+                    <span class="pill pill-out">Out of stock</span>
+                {% endif %}
+                <span class="pill pill-{{ game.condition }}">{{ game.get_condition_display }}</span>
+            </div>
+
+            <div class="game-detail-pricing">
+                {% if game.discount_percent %}
+                    <span class="game-detail-original-price">€{{ game.original_price }}</span>
+                    <span class="game-detail-discount">-{{ game.discount_percent }}%</span>
+                {% endif %}
+                <span class="game-detail-price">€{{ game.price }}</span>
+            </div>
+
+            <div class="game-detail-actions">
+                {% if game.quantity > 0 %}
+                    <button type="button" class="buy-button" disabled>Add to cart</button>
+                {% else %}
+                    <button type="button" class="buy-button" disabled>Unavailable</button>
+                {% endif %}
+            </div>
+
+            {% if game.quantity > 0 %}
+                <p class="game-detail-note">{{ game.quantity }} available · Cart coming soon</p>
+            {% endif %}
+
+            <div class="payment-methods">
+                <span>Demo store: no real payments</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if game.description %}
+<section class="game-detail-about">
+    <h2>About this game</h2>
+    <p>{{ game.description|linebreaksbr }}</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Game Corner</title>
+    <link rel="icon" href="{% static 'store/favicon.ico' %}" sizes="any">
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-left">
+            <a href="{% url 'store:index' %}">🎮 Game Corner</a>
+            <div class="navbar-links">
+                {% for p in nav_platforms %}
+                    <a href="{% url 'store:index' %}?platform={{ p.name|urlencode }}">{{ p.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+        <form method="get" action="{% url 'store:index' %}">
+            <input type="text" name="q" value="{{ query|default:'' }}" class="navbar-search" placeholder="Search games...">
+        </form>
+    </div>
+    <div class="page-content">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

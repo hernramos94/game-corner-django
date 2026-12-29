@@ -1,0 +1,434 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background-color: #0f0f1a;
+    margin: 0;
+    padding: 0;
+    color: #eee;
+}
+
+.navbar {
+    background-color: #16161f;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #ff5e62;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar-links a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ccc;
+}
+
+.navbar-links a:hover {
+    color: #ff5e62;
+}
+
+.navbar-search {
+    background: #2a2a3a;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    color: white;
+    font-size: 0.9rem;
+    width: 220px;
+}
+
+.navbar-search::placeholder {
+    color: #888;
+}
+
+.page-content {
+    padding: 2rem;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 0.2rem;
+}
+
+.subtitle {
+    color: #999;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+}
+
+.game-card {
+    background: #1c1c2b;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.15s ease;
+    position: relative;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+}
+
+.game-image {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #2a2a40, #1c1c2b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 0.8rem;
+}
+
+.card-body {
+    padding: 0.9rem;
+}
+
+.game-card a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.game-card p {
+    margin: 0.2rem 0;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+.condition-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.condition-new {
+    background-color: #ff5e62;
+    color: white;
+}
+
+.condition-used {
+    background-color: #4a4a5e;
+    color: white;
+}
+
+.price {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #ff5e62;
+    margin-top: 0.4rem !important;
+}
+
+.stock {
+    color: #777 !important;
+    font-size: 0.8rem !important;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #ff5e62;
+    text-decoration: none;
+}
+
+.hero {
+    position: relative;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 260px;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to right, rgba(15,15,26,0.9), rgba(15,15,26,0.3));
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h2 {
+    font-size: 2.2rem;
+    margin: 0 0 0.5rem;
+    color: white;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+/* ---------- Game detail page ---------- */
+
+/* Full-width band with the blurred cover behind (cancels .page-content padding) */
+.game-hero {
+    position: relative;
+    margin: -2rem -2rem 0;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+.game-hero-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) brightness(0.45);
+    transform: scale(1.15);
+}
+
+.game-hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(15, 15, 26, 0.3), #0f0f1a);
+}
+
+.game-hero > *:not(.game-hero-bg) {
+    position: relative;
+    z-index: 1;
+}
+
+.game-hero .back-link {
+    margin-top: 0;
+}
+
+.game-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    max-width: 1000px;
+    margin: 1.5rem auto 2rem;
+}
+
+.game-detail-image img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.game-detail-placeholder {
+    background: linear-gradient(135deg, #2a2a40, #1c1c2b);
+    border-radius: 12px;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+}
+
+.game-detail-info {
+    background: rgba(28, 28, 43, 0.85);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.game-detail-info h1 {
+    font-size: 1.6rem;
+    margin: 0 0 1rem;
+}
+
+.game-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.pill {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.85rem;
+    color: #ddd;
+}
+
+.pill-ok {
+    color: #4ade80;
+}
+
+.pill-out {
+    color: #ff5e62;
+}
+
+.pill-new {
+    color: #ff5e62;
+}
+
+.game-detail-pricing {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.7rem;
+    margin: 1rem 0;
+}
+
+.game-detail-original-price {
+    color: #777;
+    text-decoration: line-through;
+}
+
+.game-detail-discount {
+    color: #ff5e62;
+    font-weight: bold;
+}
+
+.game-detail-price {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: white;
+}
+
+.game-detail-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+
+.buy-button {
+    flex: 1;
+    padding: 0.9rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: #ff5e62;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy-button:hover:not(:disabled) {
+    background: #ff7a7d;
+}
+
+.buy-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.game-detail-note {
+    color: #888;
+    font-size: 0.8rem;
+    margin: 0.6rem 0 0;
+}
+
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+
+.game-detail-about {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.game-detail-about h2 {
+    color: white;
+}
+
+.game-detail-about p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+    .game-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .game-detail-image img {
+        max-width: 360px;
+        margin: 0 auto;
+    }
+}
+
+/* Links inside the subtitle lines (condition filter, "Clear filters") */
+.subtitle a {
+    color: #ff5e62;
+    text-decoration: none;
+}
+
+.subtitle a:hover {
+    text-decoration: underline;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.pagination a {
+    color: #ff5e62;
+    text-decoration: none;
+}
+
+.pagination a:hover {
+    text-decoration: underline;
+}
